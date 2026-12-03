@@ -91,7 +91,7 @@
 
 ---
 
-## [Slide 5] SRMS 실제 코드 Before / After 증거
+## [Slide 5] SRMS 실제 코드 Before / After
 
 ### 증거 1. MyBatis 대용량 XML 스켈레톤 압축 & 버그 탐지
 
