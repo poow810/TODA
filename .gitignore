@@ -1,0 +1,15 @@
+# Python cache & bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Internal project skeleton samples & generated outputs (Do not upload internal code)
+*_sample.md
+*context*.md
+TODA_WEB_HANDOVER.md
+
+# IDE & OS metadata
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
