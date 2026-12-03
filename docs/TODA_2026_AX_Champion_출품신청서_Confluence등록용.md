@@ -188,9 +188,9 @@
 | 구분 | 링크 또는 파일명 | 설명 |
 | :--- | :--- | :--- |
 | **시연 영상 / 데모 화면** | `TODA_Studio_실행.bat` (`toda_dashboard.py`) | 토스 스타일 통합 대시보드 실제 동작 화면 및 질문별 절감 내역 뷰어 |
-| **소스 코드 / Git Repository** | `toda.py` / `toda_dashboard.py` / `core/*.py` (6대 모듈) | 단일 책임 원칙(SRP)으로 분리된 6대 코어 엔진(`noise_filter`, `security_masker`, `ast_skeletonizer`, `callchain_router`, `agent_installer`, `telemetry_analyzer`) 및 대시보드 전체 코드 |
-| **시스템 구성도 / 아키텍처** | `docs/SYSTEM_ARCHITECTURE.md` | 전체 시스템 아키텍처 구성도, 6대 모듈 명세서 및 실행 시퀀스 다이어그램 |
-| **PoC 결과 / 테스트 자료** | `docs/TODA_AX챔피언십_발표자료_및_SRMS실측리포트.md` | 사내 `SRMS` 공식 `transcript.jsonl` 실측 로그 및 Before/After 비교 검증 자료 |
+| **소스 코드 / Git Repository** | https://github.com/poow810/TODA | 단일 책임 원칙(SRP)으로 분리된 6대 코어 엔진(`core/*.py`), 대시보드(`toda_dashboard.py`) 및 아키텍처 명세서 전체 레포지토리 |
+| **시스템 구성도 / 아키텍처** | https://github.com/poow810/TODA/blob/main/docs/SYSTEM_ARCHITECTURE.md | 전체 시스템 아키텍처 구성도, 6대 모듈 명세서 및 실행 시퀀스 다이어그램 |
+| **PoC 결과 / 테스트 자료** | https://github.com/poow810/TODA/blob/main/docs/TODA_AX%EC%B1%94%ED%94%BC%EC%96%B8%EC%8B%AD_%EB%B0%9C%ED%91%9C%EC%9E%90%EB%A3%8C_%EB%B0%8F_SRMS%EC%8B%A4%EC%B8%A1%EB%A6%AC%ED%8F%AC%ED%8A%B8.md | 사내 `SRMS` 공식 `transcript.jsonl` 실측 로그 및 Before/After 비교 검증 자료 |
 | **기획서 / 기타 자료** | `docs/TODA__수요일_실측_액션_플랜_&_토큰_최적화_5대_방법론_심층_분석.pdf` | 토큰 최적화 5대 학술 방법론 및 객관성 검증 가이드 |
 
 ---
