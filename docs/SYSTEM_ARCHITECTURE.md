@@ -4,14 +4,14 @@
 
 ---
 
-## 1. 전체 시스템 구성도 (System Architecture Diagram)
+## 1. 전체 시스템 구성도
 
 ```mermaid
 flowchart TB
-    subgraph Presentation["1. Presentation & Control Layer (무자각 인터페이스)"]
-        BAT["🚀 TODA_Studio_실행.bat<br/>(원클릭 실행기)"]
-        DASH["🖥️ toda_dashboard.py<br/>(TODA Studio 대시보드 서버 & UI)"]
-        CLI["🐍 toda.py<br/>(CLI & Hook 통합 진입점 Facade)"]
+    subgraph Presentation["1. Presentation & Control Layer"]
+        BAT["🚀 TODA_Studio_실행.bat<br/>"]
+        DASH["🖥️ toda_dashboard.py<br/>"]
+        CLI["🐍 toda.py<br/>"]
     end
 
     subgraph CoreEngine["2. TODA Core Engine Layer (core/ — 1파일 1책임 SRP 6대 모듈)"]
@@ -48,9 +48,9 @@ flowchart TB
 
 ---
 
-## 2. 코어 엔진 6대 모듈 역할 정의 (Single Responsibility Principle)
+## 2. 코어 엔진 6대 모듈 역할 정의
 
-| 순번 | 모듈 파일명 (`core/`) | 담당 책임 (SRP) | 핵심 알고리즘 및 구현 기술 |
+| 순번 | 모듈 파일명 (`core/`) | 담당 책임 | 핵심 알고리즘 및 구현 기술 |
 | :---: | :--- | :--- | :--- |
 | **①** | `core/noise_filter.py` | **정적 노이즈 필터링** | • `egovframework/com`, `rte`, `target` 등 공통 보일러플레이트 417개 자동 배제<br>• 비즈니스 도메인(`daekyocns`, `sqlmap`) 우선 정렬 스캐닝 |
 | **②** | `core/security_masker.py` | **환경설정 보호 가드레일** | • `globals.properties`, `context-datasource.xml` 내 접속 설정값(IP, 시크릿 등)을 로컬 메모리 상에서 `[MASKED_IP]`, `[MASKED_SECRET]`으로 예방적 치환 |
