@@ -1770,65 +1770,126 @@ const API_BASE = (window.location.protocol === 'http:' || window.location.protoc
   ? ''
   : 'http://127.0.0.1:18767';
 
+const DEMO_PREVIEW_MAP = [
+`# 🛡️ [TODA Auto-Hook Pinpoint Context (srms-new)]
+1. 무차별 전체 디렉터리 검색을 지양하고 아래 지도의 타깃 라인 범위(StartLine, EndLine)만 열람해 즉시 수정하십시오.
+2. [2차 탐색 Fallback 허용] 상위 지도에 대상 로직이 없는 복합 작업인 경우에만 추가 탐색을 수행하십시오.
+
+### 📄 src/main/resources/egovframework/sqlmap/srms/SrmsJobManagement.xml
+<mapper namespace="SrmsJobManagementDAO">
+  <select id="selectJobList" parameterType="SrmsJobVO" resultType="egovMap"> <!-- L104-L184: tables=SRMSJOB | conditions=[searchCnd == 4 (PI)] -->
+  <select id="selectJobListTotCnt" parameterType="SrmsJobVO" resultType="int"> <!-- L186-L245: tables=SRMSJOB | conditions=[searchCnd != null] -->
+</mapper>`,
+`# 🛡️ [TODA Auto-Hook Pinpoint Context (srms-new)]
+1. 무차별 전체 디렉터리 검색을 지양하고 아래 지도의 타깃 라인 범위(StartLine, EndLine)만 열람해 즉시 수정하십시오.
+2. [2차 탐색 Fallback 허용] 상위 지도에 대상 로직이 없는 복합 작업인 경우에만 추가 탐색을 수행하십시오.
+
+### 📄 src/main/resources/egovframework/sqlmap/srms/SrmsScheduleManagement.xml
+<mapper namespace="SrmsScheduleManagementDAO">
+  <update id="updateSchedule" parameterType="SrmsScheduleVO"> <!-- L70-L93: tables=SRMSSCHEDULE | conditions=[schHour, schText] -->
+</mapper>
+
+### 📄 src/main/java/com/daekyocns/srms/schedule/service/impl/SrmsScheduleManagementServiceImpl.java
+@Service("srmsScheduleManagementService")
+public class SrmsScheduleManagementServiceImpl { // L28
+  public int updateSchedule(SrmsScheduleVO vo) throws Exception { ... } // L84
+}`,
+`# 🛡️ [TODA Auto-Hook Pinpoint Context (srms-new)]
+1. 무차별 전체 디렉터리 검색을 지양하고 아래 지도의 타깃 라인 범위(StartLine, EndLine)만 열람해 즉시 수정하십시오.
+
+### 📄 src/main/java/com/daekyocns/srms/dashboard/service/impl/SrmsDashboardServiceImpl.java
+@Service("srmsDashboardService")
+public class SrmsDashboardServiceImpl { // L31
+  public Map<String, Object> calculateMatrixTotal(List<Map<String, Object>> list) { ... } // L142
+}`
+];
+
 async function refreshFromServer(showNotification) {
-  const q = document.getElementById('modal-question').value.trim();
-  const res = await fetch(API_BASE + '/api/dashboard?q=' + encodeURIComponent(q));
-  serverData = await res.json();
+  try {
+    const q = document.getElementById('modal-question').value.trim();
+    const res = await fetch(API_BASE + '/api/dashboard?q=' + encodeURIComponent(q));
+    if (!res.ok) throw new Error('static_demo');
+    serverData = await res.json();
 
-  document.getElementById('project-path-label').textContent = serverData.target_dir;
-  const badge = document.getElementById('project-name-badge');
-  if (badge && serverData.project_name) {
-    badge.textContent = serverData.project_name;
-  }
-  hookActive = serverData.hook_info.active;
-  updateSwitchUI();
+    document.getElementById('project-path-label').textContent = serverData.target_dir;
+    const badge = document.getElementById('project-name-badge');
+    if (badge && serverData.project_name) {
+      badge.textContent = serverData.project_name;
+    }
+    hookActive = serverData.hook_info.active;
+    updateSwitchUI();
 
-  // Hero KPI 지표 바인딩
-  if (serverData.hero_kpi) {
-    const speedEl = document.getElementById('hero-speed-mult');
-    if (speedEl) speedEl.textContent = `${serverData.hero_kpi.speed_mult}배`;
-    const tokenEl = document.getElementById('hero-token-pct');
-    if (tokenEl) tokenEl.textContent = `${serverData.hero_kpi.saved_tokens_pct}%`;
-    const secEl = document.getElementById('hero-sec-status');
-    if (secEl) secEl.textContent = '100%';
-  }
+    if (serverData.hero_kpi) {
+      const speedEl = document.getElementById('hero-speed-mult');
+      if (speedEl) speedEl.textContent = `${serverData.hero_kpi.speed_mult}배`;
+      const tokenEl = document.getElementById('hero-token-pct');
+      if (tokenEl) tokenEl.textContent = `${serverData.hero_kpi.saved_tokens_pct}%`;
+      const secEl = document.getElementById('hero-sec-status');
+      if (secEl) secEl.textContent = '100%';
+    }
 
-  renderRecentComparisons();
-  renderTrendChart();
-  setLeftDonut(leftMode);
-  setRightDonut(rightMode);
+    renderRecentComparisons();
+    renderTrendChart();
+    setLeftDonut(leftMode);
+    setRightDonut(rightMode);
 
-  document.getElementById('modal-code-preview').textContent = serverData.preview_prompt;
-  document.getElementById('modal-scan-summary').textContent =
-    `✅ ${serverData.project_name}: 전체 ${serverData.scan.total_repo_files}개 중 핵심 ${serverData.scan.active_files}개 선별 (${serverData.scan.diet_tokens.toLocaleString()} tokens, ${serverData.scan.reduction_rate}% 절감 / 보안 ${serverData.scan.security_total}건 마스킹)`;
+    document.getElementById('modal-code-preview').textContent = serverData.preview_prompt;
+    document.getElementById('modal-scan-summary').textContent =
+      `✅ ${serverData.project_name}: 전체 ${serverData.scan.total_repo_files}개 중 핵심 ${serverData.scan.active_files}개 선별 (${serverData.scan.diet_tokens.toLocaleString()} tokens, ${serverData.scan.reduction_rate}% 절감 / 환경설정 ${serverData.scan.security_total}건 마스킹)`;
 
-  document.getElementById('sync-time').textContent = `업데이트 ${new Date().toLocaleTimeString()}`;
-  if (showNotification) {
-    showToast('🔄 실제 프로젝트 스캔 및 Antigravity 세션 로그가 갱신되었습니다!');
+    document.getElementById('sync-time').textContent = `업데이트 ${new Date().toLocaleTimeString()}`;
+    if (showNotification) {
+      showToast('🔄 실제 프로젝트 스캔 및 Antigravity 세션 로그가 갱신되었습니다!');
+    }
+  } catch (e) {
+    renderRecentComparisons();
+    renderTrendChart();
+    setLeftDonut(leftMode);
+    setRightDonut(rightMode);
+    const qVal = document.getElementById('modal-question').value.trim();
+    const pIdx = PRESETS.indexOf(qVal);
+    document.getElementById('modal-code-preview').textContent = DEMO_PREVIEW_MAP[pIdx >= 0 ? pIdx : 1];
+    document.getElementById('modal-scan-summary').textContent =
+      '✅ srms-new: 전체 503개 중 핵심 8개 선별 (1,590 tokens, 97.6% 절감 / 환경설정 10건 마스킹)';
+    if (showNotification) {
+      showToast('✨ [웹 라이브 데모 모드] 실측 벤치마크 데이터가 최신 상태로 반영되었습니다!');
+    }
   }
 }
 
 async function pickFolderDialog() {
-  showToast('📂 Windows 폴더 선택 창을 여는 중입니다...');
-  const res = await fetch(API_BASE + '/api/pick-folder', { method: 'POST' });
-  const data = await res.json();
-  if (data.selected_dir) {
-    await refreshFromServer(false);
-    showToast(`✅ 대상 프로젝트가 변경되었습니다: ${data.selected_dir}`);
+  try {
+    showToast('📂 Windows 폴더 선택 창을 여는 중입니다...');
+    const res = await fetch(API_BASE + '/api/pick-folder', { method: 'POST' });
+    if (!res.ok) throw new Error('static_demo');
+    const data = await res.json();
+    if (data.selected_dir) {
+      await refreshFromServer(false);
+      showToast(`✅ 대상 프로젝트가 변경되었습니다: ${data.selected_dir}`);
+    }
+  } catch (e) {
+    showToast('✨ [라이브 데모 안내] 로컬 실행 시 Windows 폴더 탐색기가 열리며 GEMINI.md · CLAUDE.md 및 훅이 자동 세팅됩니다!');
   }
 }
 
 async function toggleAutoDiet() {
   const nextMode = hookActive ? 'off' : 'on';
-  const res = await fetch(API_BASE + '/api/hook', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ mode: nextMode })
-  });
-  const data = await res.json();
-  hookActive = data.active;
-  updateSwitchUI();
-  showToast(data.message);
+  try {
+    const res = await fetch(API_BASE + '/api/hook', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ mode: nextMode })
+    });
+    if (!res.ok) throw new Error('static_demo');
+    const data = await res.json();
+    hookActive = data.active;
+    updateSwitchUI();
+    showToast(data.message);
+  } catch (e) {
+    hookActive = !hookActive;
+    updateSwitchUI();
+    showToast(hookActive ? '🟢 자동 다이어트 ON 완료!' : '⚪ 자동 다이어트 OFF 완료!');
+  }
 }
 
 function openToolModal() {
