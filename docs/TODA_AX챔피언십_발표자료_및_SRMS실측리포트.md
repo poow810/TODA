@@ -1,4 +1,4 @@
-# 🏆 2026 AX 챔피언십 발표자료 & SRMS 실측 종합 리포트
+# TODA PoC 검증 및 & SRMS 실측 리포트
 **프로젝트명**: **TODA (TOken Diet Agent) Studio**
 
 **부제**: 레거시 SI 환경의 토큰 과다 사용을 막는 멀티 에이전트 프롬프트 최적화 엔진
@@ -20,8 +20,8 @@
 
 ### 1. 에이전트의 '과잉 탐색' 현상
 - **현상**: 전자정부프레임워크 기반 SI 프로젝트(`SRMS`)에 질문 하나를 던지면, AI 에이전트가 관련 파일을 찾기 위해 수십 개의 디렉터리를 뒤지며(`grep`, `read_file` 반복) **질문 1회당 수만~십만Input 토큰을 소모**함.
-- **비용 및 속도 저하**: 거대한 레거시 XML(수백~수천 줄)과 반복되는 Getter/Setter VO 클래스를 통째로 읽느라 컨텍스트 윈도우가 오염되고 첫 답변 지연 시간이 급증함.
-
+- **비용 및 속도 저하**: 수백 줄짜리 XML 매퍼와 단순 반복되는 VO 파일까지 통째로 읽으면서 토큰 소모량과 응답 대기 시간이 크게 증가함.
+  
 ### 2. 기존 1세대 CLI 스크립트 방식의 치명적 한계
 | 기존 방식 | 현업 개발자가 겪는 문제점 |
 | :--- | :--- |
@@ -114,7 +114,7 @@
 
 ---
 
-### 증거 2. Java Service / VO 클래스 초고밀도 압축 (`SrmsDashboardServiceImpl.java` & `DashboardVO.java`)
+### 증거 2. Java Service / VO 클래스 압축 (`SrmsDashboardServiceImpl.java` & `DashboardVO.java`)
 
 ```java
 // [After: SrmsDashboardServiceImpl.java - 210줄 ➔ 15줄로 압축]
